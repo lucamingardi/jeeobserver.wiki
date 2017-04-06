@@ -12,16 +12,15 @@ To run jeeObserver server you need only to put into classpath jeeobserver.jar
 * **As a java application:** Executing [JEEOBSERVER_PACKAGE]/server/bin/start.bat (or .sh if you use linux).
 * **Manually inside a custom class:** Including jeeobserver.jar into classpath and creating an instance of server as shown below   
 
-`//Create jeeObserver server context. (start server)`
+```java
+//Create jeeObserver server context. (start server)
+JeeObserverServerContext.createInstance(5688);
 
-`JeeObserverServerContext.createInstance(5688);`
+//Wait for requests...
 
-`//Wait for requests...`
-
-`//Close jeeObserver server context. (stop server)`
-
-`JeeObserverServerContext.close();`
-
+//Close jeeObserver server context. (stop server)
+JeeObserverServerContext.close();
+```
 
 *Server configuration parameters:*
 
@@ -47,10 +46,10 @@ If the server is started as a web application these parameters are saved into pr
 
 The file must be included into classpath of the application server. For example:
 
-Apache Tomcat 5.5: [SERVER_DIR]/common/classes/
-Apache Tomcat 6.x, 7.x: [SERVER_DIR]/lib/
-jBoss 4.x, 5.x: [SERVER_DIR]/server/[SERVER_TYPE]/conf/
-Glassfish 2.x, 3.x: [SERVER_DIR]/domain/[DOMAIN]/lib/classes/
+* **Apache Tomcat 5.5:** [SERVER_DIR]/common/classes/
+* **Apache Tomcat 6.x, 7.x:** [SERVER_DIR]/lib/
+* **jBoss 4.x, 5.x:** [SERVER_DIR]/server/[SERVER_TYPE]/conf/
+* **Glassfish 2.x, 3.x:** [SERVER_DIR]/domain/[DOMAIN]/lib/classes/
 etc...
 
 You can set these parameter also as system variables and if the server is started as a Java application, these parameters can be specified inside start.bat or start.sh script file.
@@ -62,12 +61,14 @@ Include jeeobserver.jar into application server common libraries folder (Do not 
 
 To start monitoring of a java web applications is necessary to insert a servlet context listener into your web.xml
 
-`<web-app>`
-   `<!-- jeeObserver Listener -->`
-   `<listener>`
-      `<listener-class>jeeobserver.JeeObserverListener</listener-class>`
-   `</listener>`
-`</web-app>`
+```xml
+<web-app>
+    <!-- jeeObserver Listener -->
+    <listener>
+        <listener-class>jeeobserver.JeeObserverListener</listener-class>
+    </listener>
+</web-app>
+```
 
 
 _jeeObserver have 9 configuration parameters:_
@@ -105,16 +106,15 @@ Include jeeobserver.jar into application classpath.
 
 To monitor a java applications you must activate the jeeObserver context manually in this way:
 
-`//Create jeeObserver context`
+```java
+//Create jeeObserver context
+JeeObserverContext.createInstance("context_name", "localhost", 5688);
 
-`JeeObserverContext.createInstance("context_name", "localhost", 5688);`
+//Insert here your custom observers...
 
-`//Insert here your custom observers...`
-
-`//Close jeeObserver context`
-
-`JeeObserverContext.close();`
-
+//Close jeeObserver context
+JeeObserverContext.close();
+```
 
 If could specify other configuration parameters using other constructors of JeeObserverContext class.
 
